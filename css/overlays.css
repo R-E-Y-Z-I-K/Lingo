@@ -1,0 +1,35 @@
+/* ===== Модальные окна, тосты, конфетти ===== */
+.modal-layer {
+  position: fixed; inset: 0; z-index: 500;
+  padding: 20px; display: grid; place-items: center;
+  background: rgba(36, 41, 45, .47); backdrop-filter: blur(3px);
+  animation: fadeIn .16s ease both;
+}
+.modal-card {
+  position: relative; width: min(100%, 430px); padding: 27px 26px 25px;
+  border: 2px solid var(--line); border-bottom-width: 5px; border-radius: 26px;
+  background: #fff; box-shadow: 0 24px 70px rgba(20, 30, 20, .24);
+  text-align: center; animation: modalPop .23s cubic-bezier(.2, .9, .3, 1.18) both;
+}
+.modal-art { position: relative; width: 112px; height: 108px; margin: 0 auto 9px; display: grid; place-items: center; }
+.modal-art .mascot { width: 106px; height: 106px; }
+.modal-emoji { position: absolute; right: -3px; top: 1px; font-size: 35px; line-height: 1; transform: rotate(9deg); filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .09)); }
+.modal-card h2 { margin-bottom: 8px; color: var(--ink-strong); font-size: 23px; font-weight: 900; line-height: 1.16; letter-spacing: -.45px; }
+.modal-card p { margin-bottom: 21px; color: var(--muted); font-size: 13px; font-weight: 600; line-height: 1.55; }
+.modal-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; }
+.modal-actions .btn { flex: 1 1 140px; min-width: 138px; }
+.toast-root {
+  position: fixed; left: 50%; bottom: 26px; z-index: 600;
+  width: max-content; max-width: calc(100vw - 28px); transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none;
+}
+.toast {
+  padding: 10px 15px; display: flex; align-items: center; gap: 8px;
+  border-radius: 14px; background: var(--ink-strong); color: #fff;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, .23); font-size: 12px; font-weight: 800; line-height: 1.4;
+  animation: toastIn .25s ease both;
+}
+.toast.out { animation: toastOut .24s ease both; }
+.toast-emoji { font-size: 16px; line-height: 1; }
+.confetti-root { position: fixed; inset: 0; z-index: 450; overflow: hidden; pointer-events: none; }
+.confetti-piece { position: absolute; top: -28px; opacity: 0; animation: confettiFall var(--dur) cubic-bezier(.16, .64, .45, 1) var(--delay) forwards; }

@@ -1,0 +1,158 @@
+/* ===== Базовые элементы ===== */
+.view { animation: viewIn .3s ease both; }
+.page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+.page-head h1 {
+  color: var(--ink-strong);
+  font-size: clamp(29px, 3.2vw, 40px);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -1.2px;
+}
+.page-head p {
+  max-width: 650px;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.55;
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  color: var(--green-deep);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1.35px;
+  text-transform: uppercase;
+}
+.card {
+  border: 2px solid var(--line);
+  border-bottom-width: 4px;
+  border-radius: 22px;
+  background: #fff;
+}
+.btn {
+  min-height: 50px;
+  padding: 0 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 0;
+  border-bottom: 4px solid var(--green-dark);
+  border-radius: 14px;
+  background: var(--green);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: .45px;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+  user-select: none;
+  transition: transform .07s ease, filter .15s ease, background .15s ease, margin .07s ease;
+}
+.btn:hover:not(:disabled) { filter: brightness(1.045); }
+.btn:active:not(:disabled) {
+  transform: translateY(3px);
+  margin-bottom: 3px;
+  border-bottom-width: 1px;
+}
+.btn:disabled {
+  cursor: not-allowed;
+  border-bottom-color: #d5d5d5;
+  background: #e5e5e5;
+  color: #a8a8a8;
+}
+.btn .icon { width: 20px; height: 20px; }
+.btn-blue { background: var(--blue); border-bottom-color: var(--blue-dark); }
+.btn-outline {
+  border: 2px solid var(--line);
+  border-bottom: 4px solid var(--line-dark);
+  background: #fff;
+  color: var(--blue-ink);
+}
+.btn-outline:hover:not(:disabled) {
+  background: var(--blue-soft);
+  border-color: #c8e9fa;
+  border-bottom-color: #9bdcf8;
+}
+.btn-outline-green {
+  border: 2px solid #b9e695;
+  border-bottom: 4px solid #99d36c;
+  background: #fff;
+  color: var(--green-deep);
+}
+.btn-outline-green:hover:not(:disabled) { background: var(--green-pale); }
+.btn-gray {
+  border: 2px solid var(--line);
+  border-bottom: 4px solid var(--line-dark);
+  background: #fff;
+  color: var(--blue-ink);
+}
+.btn-gray:hover:not(:disabled) { background: var(--blue-soft); }
+.btn-red { background: var(--red); border-bottom-color: var(--red-dark); }
+.btn-danger-soft {
+  min-height: 42px;
+  padding: 0 16px;
+  border: 2px solid #f0cdcd;
+  border-bottom: 4px solid #e4b4b4;
+  background: #fff;
+  color: var(--red-ink);
+  font-size: 12px;
+}
+.btn-danger-soft:hover:not(:disabled) { background: #fff1f1; }
+.btn-sm {
+  min-height: 42px;
+  padding: 0 16px;
+  border-bottom-width: 3px;
+  border-radius: 12px;
+  font-size: 12px;
+}
+.btn-lg {
+  min-height: 56px;
+  padding: 0 27px;
+  border-radius: 16px;
+  font-size: 15px;
+}
+.icon-btn {
+  width: 42px;
+  height: 42px;
+  display: inline-grid;
+  place-items: center;
+  border: 2px solid var(--line);
+  border-bottom-width: 3px;
+  border-radius: 13px;
+  background: #fff;
+  color: var(--muted);
+  transition: transform .1s ease, background .15s ease, color .15s ease;
+}
+.icon-btn:hover { background: var(--blue-soft); color: var(--blue-ink); }
+.icon-btn:active { transform: translateY(2px); border-bottom-width: 1px; }
+.icon-btn .icon { width: 21px; height: 21px; }
+.lang-badge {
+  min-width: 31px;
+  height: 22px;
+  padding: 0 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: .4px;
+}
+.lang-badge.en { border: 1.5px solid #b8e5fb; background: var(--blue-pale); color: var(--blue-ink); }
+.lang-badge.ru { border: 1.5px solid #ffd3a3; background: #fff0e0; color: #bd6509; }
+.dir-arrow { color: var(--muted-light); font-weight: 900; }

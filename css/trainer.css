@@ -1,0 +1,143 @@
+/* ===== Тренажёр ===== */
+.trainer-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(295px, .68fr);
+  gap: 22px;
+  align-items: start;
+}
+.panel { padding: 24px; }
+.config-section + .config-section { margin-top: 23px; padding-top: 22px; border-top: 2px dashed #ebebeb; }
+.config-label {
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-strong);
+  font-size: 15px;
+  font-weight: 900;
+}
+.config-label .num {
+  width: 25px; height: 25px; flex: 0 0 25px;
+  display: grid; place-items: center;
+  border-radius: 8px; background: var(--green-pale);
+  color: var(--green-deep); font-size: 11px; font-weight: 900;
+}
+.choice-grid { display: grid; gap: 10px; }
+.choice-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.option-pill {
+  min-width: 0;
+  min-height: 94px;
+  padding: 13px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 7px;
+  border: 2px solid var(--line);
+  border-bottom-width: 4px;
+  border-radius: 16px;
+  background: #fff;
+  text-align: left;
+  transition: transform .1s ease, border-color .15s ease, background .15s ease;
+}
+.option-pill:hover { border-color: #c2e7f9; border-bottom-color: #96daf8; background: var(--blue-soft); }
+.option-pill:active { transform: translateY(2px); border-bottom-width: 2px; }
+.option-pill.selected {
+  border-color: var(--green);
+  border-bottom-color: var(--green-dark);
+  background: var(--green-pale);
+  box-shadow: 0 0 0 2px rgba(88, 204, 2, .08);
+}
+.option-pill[aria-disabled="true"] { cursor: not-allowed; opacity: .55; border-color: var(--line); border-bottom-color: var(--line-dark); background: var(--soft); }
+.option-pill[aria-disabled="true"]:active { transform: none; border-bottom-width: 4px; }
+.opt-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  color: var(--ink-strong);
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1.25;
+}
+.opt-top .icon { width: 19px; height: 19px; color: var(--blue-ink); }
+.option-pill.selected .opt-top .icon { color: var(--green-deep); }
+.option-pill small { color: var(--muted); font-size: 11px; font-weight: 600; line-height: 1.36; }
+.option-pill.selected small { color: #557844; }
+.chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.count-chip {
+  min-width: 74px;
+  padding: 9px 17px;
+  border: 2px solid var(--line);
+  border-bottom-width: 4px;
+  border-radius: 13px;
+  background: #fff;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 900;
+  transition: transform .1s ease, background .15s ease, border-color .15s ease;
+}
+.count-chip:hover { border-color: #b9e3f8; background: var(--blue-soft); color: var(--blue-ink); }
+.count-chip:active { transform: translateY(2px); border-bottom-width: 2px; }
+.count-chip.selected { border-color: #6acdf7; border-bottom-color: var(--blue); background: var(--blue-pale); color: var(--blue-ink); }
+.trainer-summary {
+  position: sticky;
+  top: calc(var(--topbar-h) + 22px);
+  padding: 23px;
+  overflow: hidden;
+  border: 2px solid #cce8f7;
+  border-bottom-width: 5px;
+  border-bottom-color: #afd9ee;
+  border-radius: 24px;
+  background: linear-gradient(160deg, #f2fbff 0%, #f4fff0 100%);
+}
+.summary-mascot { margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+.summary-mascot .mascot { width: 82px; height: 82px; flex: 0 0 82px; margin: -6px 0 -6px -6px; }
+.summary-mascot h3 { color: var(--ink-strong); font-size: 20px; font-weight: 900; line-height: 1.12; letter-spacing: -.35px; }
+.summary-mascot p { margin-top: 4px; color: var(--muted); font-size: 12px; font-weight: 700; line-height: 1.35; }
+.summary-list { display: grid; gap: 8px; }
+.summary-row {
+  padding: 9px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1.5px solid #d6eae6;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .76);
+  color: #626d68;
+  font-size: 12px;
+  font-weight: 700;
+}
+.summary-row strong { color: var(--ink-strong); font-weight: 900; white-space: nowrap; }
+.summary-row.total { border-color: #cee5c4; background: #fff; }
+.summary-row.total strong { color: var(--green-deep); }
+.pool-preview {
+  margin-top: 9px;
+  padding: 9px 11px;
+  border: 1.5px dashed #b8deef;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .52);
+  color: #5d7a8a;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.pool-preview strong { color: var(--blue-ink); font-weight: 900; }
+.trainer-summary .btn { width: 100%; margin-top: 16px; }
+.trainer-tip {
+  margin-top: 14px;
+  padding: 11px 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .64);
+  color: #5e7068;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.48;
+}
+.trainer-tip .tip-emoji { font-size: 16px; line-height: 1.25; }
+.trainer-tip strong { color: var(--ink-strong); }
